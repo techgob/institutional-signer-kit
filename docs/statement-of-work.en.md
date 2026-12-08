@@ -1,79 +1,48 @@
 # Instawards Statement of Work (SOW)
 
-## Institutional Signer Kit: Sign without holding — 30-Day Scoped Engagement
+## Institutional Signer Kit: a guarded registry with milestone certificates on Soroban. 30-Day Scoped Engagement
 
-*A public institution signs on Stellar without ever holding XLM.*
+**Kevin Alexander Soto Burgos**, applicant · **Nadinne Canto**, Director, TechGob · 7 December 2026
 
----
-
-## 1. Problem Statement & Objective
-
-### Problem Being Addressed
-
-No Peruvian municipality can buy, custody or account for a crypto asset just to pay network fees. Doing so requires a procurement process, a budget line, key-custody rules and reporting to the Comptroller, and it conflicts with the single-treasury-account principle. The administrative cost of enabling the payment exceeds the payment itself by orders of magnitude. That is where most public-sector blockchain pilots die, before any architecture discussion.
-
-The effect shows up in real portfolios. In a joint workshop with Peru's SGTD, TechGob mapped 23 public challenges from 25 entities. In a network analysis for prototype implementation produced by TechGob for SGTD, this obstacle led to permissioned networks being preferred because they do not force the entity to hold an asset. Stellar (recommended for its native capabilities in 2 of 23 challenges) cannot be ruled out on technical grounds, and this project provides the component it needs to compete with the other networks. It also gives the authority evidence that measures the cost per transition and per cycle, together with technical documentation of who pays, who signs and what happens if the operator disappears. *(The portfolio analysis is working material with SGTD; available to the review committee under NDA.)*
-
-The participatory budget, which municipalities are legally mandated to carry out, shows why the missing piece matters. Stellar can already answer **who received** a payment. Nobody answers **who decided, by which act and under which rule**. In the two pilot municipalities that evidence is a scanned PDF with no integrity (Tocache) and a natively digital decree with seven valid signatures but no qualified timestamp or long-term validation data (La Punta). Neither municipality lacks spending capacity. Both lack a chain of evidence linking what citizens agreed to with what was actually done.
-
-Today there is no reusable component that lets a public entity, together:
-
-- sign with keys that belong to offices and terms, as Peru's Personal Data Protection Law N.° 29733 requires;
-- delegate fee payment to an operator that **cannot** use its payer role for anything else;
-- audit every fee the operator paid;
-- keep working if the operator disappears or refuses to submit;
-- have the network reject an administrative step that the law does not allow.
-
-The first four conditions are built and tested. The fifth is the object of this sprint.
-
-### Objective
-
-Within 30 days TechGob will deliver, on Stellar Testnet:
-
-1. **Signer Kit v1**, complete, packaged and documented, with all five relayer refusal cases run on testnet and `sign-auth-entry` generalized to any contract and function;
-2. the **cycle registry T0–T4** with guards G1, G2, G6 and G7, where a skipped legal step fails on the network, plus the **milestone certificate** demonstrated with a consumer contract;
-3. the **two real cycle openings on testnet**, one per municipality, covering both genesis variants the law produces;
-4. the **live verifier and fee measurement over T0–T4**, reproducible by a third party without TechGob's intervention.
-
-**Definition of success:** two distinct institutional role keys, each holding 0 XLM, open and advance two real legal cycles up to T4; a transition that skips a step is rejected by the network; and an external reviewer reproduces fingerprint, commitment and fee of at least one transition per municipality using only the repository and the walkthrough.
+*The network rejects a step taken out of procedural order, and every completed step leaves a milestone certificate a disbursement can require. Public offices sign it without holding XLM.*
 
 ---
 
-## 2. Project & Team Information
+## 1. Project & Team Information
 
 | Field | Value |
 |---|---|
 | Project Name | Institutional Signer Kit |
-| Applicant | TECH GOB CONSULTORA EN TRANSFORMACIÓN DIGITAL Y TECNOLOGÍAS EMERGENTES SpA (TechGob), Chile |
-| Builder / Team | Nadinne Canto Novoa (@techgob) — Product Owner (scope, prioritization, acceptance of deliverables; state machine derived from the legal framework; data contract; institutional relations) · Kevin Alexander Soto Burgos (@kasbsquall) — Developer (technical architecture, Soroban implementation, signer–payer separation, ingestion and verifier) |
-| Primary Contact | Nadinne Canto |
-| Ambassador Chapter | [to be confirmed] |
-| Ambassador Chapter Lead | [to be confirmed] |
+| Applicant | Kevin Alexander Soto Burgos (@kasbsquall), Peru |
+| Builder / Team | Kevin Alexander Soto Burgos (@kasbsquall), applicant — Developer (technical architecture, Soroban implementation, signer–payer separation, ingestion and verifier) · Nadinne Canto Novoa (@techgob), Director, TechGob — Product Owner (scope, prioritization, acceptance of deliverables, state machine derived from the legal framework, data contract, institutional relations) |
+| Primary Contact | Kevin Alexander Soto Burgos |
+| Ambassador Chapter | Stellar Peru |
 | Repository | https://github.com/techgob/institutional-signer-kit (Apache-2.0, CI enabled) |
 | Interactive walkthrough | https://signerkit.govtechpe.work |
 | Demo video | https://youtu.be/Pel8UScd8x4 (1:41) |
 | Network | Stellar Testnet (Soroban) |
-| Field validation partners | Municipalidad Provincial de Tocache (San Martín) and Municipalidad Distrital de La Punta (Callao), Peru, with access enabled by the National Network of Digital Innovation Labs of Peru's Secretariat of Government and Digital Transformation (SGTD-PCM) |
-| Date Submitted | November 2026 |
-| Suggested Sprint Start Date | 9 November 2026, subject to award resolution and Chapter Lead confirmation |
+| Origin of the use case | Workshop with Peru’s Secretariat of Government and Digital Transformation (SGTD-PCM) and its National Network of Digital Innovation Labs. The case is tested on documents already published by the Municipalidad Provincial de Tocache (San Martín) and the Municipalidad Distrital de La Punta (Callao), Peru |
+| Third-party dependency | None to close the sprint. Every acceptance criterion depends on the team alone, and the documents to be anchored are already published. What depends on third parties, such as an external reviewer repeating the verification or the entities responding to the cost summary, is recorded as a desired outcome and does not gate closure |
+| Date Submitted | 7 December 2026 |
+| Suggested Sprint Start Date | 14 December 2026, subject to award resolution and Chapter Lead confirmation |
 | Duration | 30 days (4-week sprint) |
 | Requested Budget | USD 5,000 |
 
 ---
 
-## 3. Instawards Overview & Intent
+## 2. Instawards Overview & Intent
 
-### 3.1 Purpose
+### 2.1 Purpose
 
-This Instaward puts the **Institutional Signer Kit** to work: an open, reusable component that lets a public institution authorize Soroban invocations with **zero XLM, no budget line and no asset custody**.
+This sprint builds on Soroban the participatory budget cycle registry of two Peruvian municipalities that represent the two prevailing models for formalizing the cycle: a single ordinance, and a framework ordinance with an annual mayoral decree. It is a guarded contract: a transition that skips a procedural step is rejected by the network. Every completed step produces a milestone certificate, a read-only query another contract can require as a precondition for a disbursement. It is the only block of the project with no executed precedent, and it takes the largest share of the development hours.
 
-Soroban signs authorization entries independently from the transaction envelope, so the authorizer and the fee payer can be different accounts. The kit packages that property in four pieces. **All four are built, with passing automated tests.** The fourth, the policy-restricted relayer, was built with self-funded work during the application window and is not charged to this Instaward.
+The registry is signed by public offices through the Institutional Signer Kit, an open, reusable component that lets an institution authorize Soroban invocations with zero XLM, no budget line and no asset custody. Soroban signs authorization entries independently from the transaction envelope, so the authorizer and the fee payer can be different accounts. The kit organizes that property in four pieces, all built, with passing automated tests. The policy-restricted relayer was built with self-funded work during the application window and is not charged to this Instaward. From the kit, the sprint closes what is missing for another builder to reuse it.
 
-The administrative process the kit is put to work on is the participatory budget cycle that Peruvian law makes mandatory, modelled as a state machine from the real municipal documents of two municipalities. The result is the cycle registry announced at the end of the demo video: a contract where **a transition that skips a legal step is rejected by the network**, and where each completed step produces a **milestone certificate — a precondition a disbursement can require**.
+The administrative process the kit is put to work on is the participatory budget cycle that Peruvian law makes mandatory, modelled as a state machine from real documents of two municipalities, already published on official portals. The guards check the order of steps, that the cycle is open, that an opening is not repeated, and the dates of the signing flow. They do not assess whether an act is lawful: the registry documents facts.
 
-With the kit already built, this sprint concentrates on the one block with no executed precedent: the registry's guards, over the first stretch of the cycle (T0 to T4), with both real cycle openings on testnet. What follows is proposed as subsequent sprints, exactly as the programme's rules contemplate (section 7).
+The sprint covers the first stretch of the cycle (T0 to T4), with four guards and both real cycle openings on testnet. What follows is proposed as subsequent sprints, exactly as the programme’s rules contemplate (section 7).
 
-### 3.2 Starting point: what is already public and verifiable
+### 2.2 Starting point: what is already public and verifiable
 
 The sprint starts from working evidence. Every item below is in the repository, in the interactive walkthrough or in the video, at commit `e2d374e` or later.
 
@@ -82,15 +51,15 @@ The sprint starts from working evidence. Every item below is in the repository, 
 | Piece | Status today | Evidence |
 |---|---|---|
 | 1. Role-and-cycle signing — keys belong to offices and terms, not people | **Proven on testnet.** Classic role account with 0 XLM and sponsored reserve; passkey contract account whose key rotates per cycle while the role address stays fixed | HU-01 run; passkey run P-1 to P-4 (`evidence/transacciones.md`) |
-| 2. Policy-restricted relayer — payer can only submit whitelisted calls, with spend caps and rate limits | **Built, with nine passing automated tests in CI** (`signer-kit/test_relayer.py`): refusal of a non-whitelisted contract, a non-whitelisted function, a role outside the policy, the rate limit, an excessive estimated fee, an expired signature and the spend cap, plus the accepted path. **Three of those cases were run on testnet** (R-1 to R-3): a whitelisted invocation the operator paid, a refusal by function and a refusal by spend cap. **What remains is running the non-whitelisted-contract and rate-limit refusals on testnet**; today they are proven against a network double | PR #11; `signer-kit/test_relayer.py`; `evidence/transacciones.md`, section "Relayer con política restringida"; raw logs in `evidence/relayer/` |
+| 2. Policy-restricted relayer — payer can only submit whitelisted calls, with spend caps and rate limits | **Built, with nine passing automated tests in CI** (`signer-kit/test_relayer.py`): refusal of a non-whitelisted contract, a non-whitelisted function, a role outside the policy, the rate limit, an excessive estimated fee, an expired signature and the spend cap, plus the accepted path. **Three of those cases were run on testnet** (R-1 to R-3): a whitelisted invocation the operator paid, a refusal by function and a refusal by spend cap. **What remains is running the non-whitelisted-contract, role and rate-limit refusals on testnet**; today they are proven against a network double | PR #11; `signer-kit/test_relayer.py`; `evidence/transacciones.md`, section “Relayer con política restringida”; raw logs in `evidence/relayer/` |
 | 3. Fee-to-authorization traceability — every fee linked to the signed entry behind it | **Proven**, keyless, over confirmed transactions (checks C1 to C6) | `verifier/conformidad.py`; R-1 returned conformant |
 | 4. Portable authorization — any third party can submit a published entry; the operator cannot censor | **Proven on testnet**: entry B published as XDR and submitted by a third party; replay of entry A rejected | tx `fb284c5b…b8dd`; tx `ac8f406c…0542` (`Error(Auth, ExistingValue)`) |
 
-The distinction between "proven in automated tests" and "run on testnet" is kept throughout this document, because it is the one a reviewer can check independently. The relayer does not touch the network in order to refuse: by design a refusal is decided before the fee is estimated and produces no transaction, so its evidence is the line in `evidence/relayer/rechazos.jsonl` and the fact that the operator paid nothing.
+The distinction between “proven in automated tests” and “run on testnet” is kept throughout this document, because it is the one a reviewer can check independently. The relayer does not touch the network in order to refuse: by design a refusal is decided before the fee is estimated and produces no transaction, so its evidence is the line in `evidence/relayer/rechazos.jsonl` and the fact that the operator paid nothing.
 
 **Recorded testnet transactions**
 
-Thirteen in total: account creation with sponsored reserve, HU-01 (entry A, entry B, replay), operator handover (T-1, T-2), passkey rotation (P-1 to P-4) and the relayer run (R-1 to R-3). The invocation paid by the relayer is `544f62f8…dbb8`, ledger 5,066,171, **13,666 stroops charged against 23,811 estimated**, with the role at 0 XLM. Operator handover is already a configuration change, not a migration: the role key and the contract stay the same.
+Thirteen recorded runs, eleven of them transactions on the network and two relayer refusals that by design produce none: account creation with sponsored reserve, HU-01 (entry A, entry B, replay), operator handover (T-1, T-2), passkey rotation (P-1 to P-4) and the relayer run (R-1 to R-3). The invocation paid by the relayer is `544f62f8…dbb8`, ledger 5,066,171, **13,666 stroops charged against 23,811 estimated**, with the role at 0 XLM. Operator handover is already a configuration change, not a migration: the role key and the contract stay the same.
 
 **The cycle registry, specified and tested off-chain**
 
@@ -104,27 +73,57 @@ Thirteen in total: account creation with sponsored reserve, HU-01 (entry A, entr
 | Local verifier (PDF hash + canonical commitment) | Working, with tests |
 | Decision to enforce transitions with Soroban contracts | ADR-001 accepted |
 
-### 3.3 Maturity-level declaration
+### 2.3 Maturity-level declaration
 
 This section exists so the reviewer does not have to infer it. The project contains two objects at different maturity levels, and conflating them would mean reading more into this application than it promises.
 
-The scale is the European Commission's technology readiness levels: nine levels, where the third is literally "experimental proof of concept", the fourth "technology validated in lab", the fifth "technology validated in relevant environment", the sixth "technology demonstrated in relevant environment" and the seventh "system prototype demonstration in operational environment" (European Commission, 2014).
+The scale is the European Commission’s technology readiness levels: nine levels, where the third is literally “experimental proof of concept”, the fourth “technology validated in lab”, the fifth “technology validated in relevant environment”, the sixth “technology demonstrated in relevant environment” and the seventh “system prototype demonstration in operational environment” (European Commission, 2014).
 
 | Object | At sprint start | At sprint close |
 |---|---|---|
 | **Signer Kit**, the reusable component | 4: all four pieces built with passing automated tests, three of them run on testnet | **5**, with the signing pieces defensible at 6: all five policy checks run on the network, an invocation to a contract other than the example one, installable from a clean clone by a third party |
 | **Cycle registry**, the application | 2: state machine specified, contract not deployed, ingestion validated on T0 only | **5** for the T0–T4 stretch: contract deployed, four guards executed on the network, and two real openings with legal documents from two entities |
 
-**Why this is above a proof of concept.** A proof of concept answers whether something is possible, under conditions chosen by whoever builds it, with data it may invent, without anyone else needing to be able to repeat it, and without measuring its cost. This sprint forbids itself all five: the conditions are set by the law, and the two genesis variants exist because the law produces them; the documents are real and their fingerprints are verified against the direct download from the official portal; an external reviewer reproducing fingerprint, commitment and fee without TechGob's intervention is an acceptance criterion, not an aspiration; cost is measured per transition, per cycle and per variant; and failure modes are documented and tested, including what happens if the operator disappears or refuses to submit. To that add what no proof of concept produces: a multi-year state-rent policy, an architecture decision with the thresholds that would reverse it (ADR-001), and a report that lets a public entity decide.
+**Why this is above a proof of concept.** A proof of concept answers whether something is possible, under conditions chosen by whoever builds it, with data it may invent, without anyone else needing to be able to repeat it, and without measuring its cost. This sprint forbids itself all five: the conditions are set by the law, and the two genesis variants exist because the law produces them; the documents are real and their fingerprints are verified against the direct download from the official portal; reproducing fingerprint, commitment and fee from a clean clone, without the team’s credentials, is an acceptance criterion; cost is measured per transition, per cycle and per variant; and failure modes are documented and tested, including what happens if the operator disappears or refuses to submit. To that add what no proof of concept produces: a multi-year state-rent policy, an architecture decision with the thresholds that would reverse it (ADR-001), and a measured cost summary that lets a public entity decide.
 
-**And why it is no more than that.** It is not a pilot: no entity operates it and no administrative procedure depends on it. It is not a minimum viable product: the planning and budget office has no surface to use it yet, and that begins with the sprint-2 user research. It confers no legal validity: the registry documents facts, it does not rule on legality and does not substitute for the qualified timestamp that La Punta's documents lack. The stretch covered is five of fourteen transitions and four of twelve guards.
-
-**What this declaration enables.** The programme's rules exclude funding "vague exploration, unbounded research, or long-term roadmap funding" and ask for a concrete technical deliverable with criteria evaluable at close. Declaring the level is how this application shows it is the latter. It also opens the funding path that follows: Peru's state instrument for technological development requires projects with an "entry level of TRL 4 or 5 and an exit level of TRL 6 or higher" (PROCIENCIA, 2025). The three-sprint sequence in section 7 therefore leaves the component exactly in the band the State funds on its own. The Instaward is not the end of the funding path: it is the step that makes a public instrument reachable.
+**What it does not claim.** It confers no legal validity: the registry documents facts, it does not rule on legality and does not substitute for the qualified timestamp that La Punta’s documents lack. Nor does it replace Firma Perú, Peru’s national digital-signature platform, or the Standard Transparency Portal (PTE): it complements them. The act is still signed and published through the legal channels, and the registry anchors its fingerprint so that anyone can verify, without asking the entity, that the published document has not changed. The stretch covered is five of fourteen transitions and four of twelve guards.
 
 **Sources for this section**
 
 - European Commission. (2014). *Horizon 2020 – Work Programme 2014-2015. General Annexes, Annex G: Technology readiness levels (TRL)* (Decision C(2014)4995). https://ec.europa.eu/research/participants/data/ref/h2020/wp/2014_2015/annexes/h2020-wp1415-annex-g-trl_en.pdf
-- PROCIENCIA. (2025). *Bases del concurso Proyectos de Desarrollo Tecnológico E041-2026-03*. Consejo Nacional de Ciencia, Tecnología e Innovación Tecnológica. https://prociencia.gob.pe/wp-content/uploads/2026/Proyectos%20de%20Desarrollo%20Tecnol%C3%B3gico%202026-03/20251030_Bases-PDT-2026%5BF%5D%5BF%5D.pdf
+
+---
+
+## 3. Problem Statement & Objective
+
+### Problem Being Addressed
+
+No Peruvian municipality can buy, custody or account for a crypto asset just to pay network fees. Doing so requires a procurement process, a budget line, key-custody rules and reporting to the Comptroller, and it conflicts with the single-treasury-account principle. The administrative cost of enabling the payment exceeds the payment itself by orders of magnitude. That is where most public-sector blockchain pilots die, before any architecture discussion.
+
+The effect shows up in real portfolios. In a joint workshop with Peru’s SGTD, TechGob mapped 23 public challenges from 25 entities. In a network analysis for prototype implementation produced by TechGob for SGTD, this obstacle led to permissioned networks being preferred because they do not force the entity to hold an asset. Stellar cannot be ruled out on technical grounds, and this project provides the component it needs to compete with the other networks. It also gives the authority evidence that measures the cost per transition and per cycle, together with technical documentation of who pays, who signs and what happens if the operator disappears. *(The portfolio analysis is working material with SGTD; available to the review committee under NDA.)*
+
+The participatory budget, which municipalities are legally mandated to carry out, shows why the missing piece matters. Stellar can already answer **who received** a payment. Nobody answers **who decided, by which act and under which rule**. In the two municipalities of the case that evidence is a scanned PDF with no integrity (Tocache) and a natively digital decree with seven valid signatures but no qualified timestamp or long-term validation data (La Punta). Neither municipality lacks spending capacity. Both lack a chain of evidence linking what citizens agreed to with what was actually done.
+
+Today there is no reusable component that lets a public entity, together:
+
+- sign with keys that belong to offices and terms, as Peru’s Personal Data Protection Law N.° 29733 requires;
+- delegate fee payment to an operator that **cannot** use its payer role for anything else;
+- audit every fee the operator paid;
+- keep working if the operator disappears or refuses to submit;
+- have the network reject an administrative step taken out of the order its procedure prescribes.
+
+The first four conditions are built and tested. The fifth is the object of this sprint.
+
+### Objective
+
+Within 30 days the team will deliver, on Stellar Testnet:
+
+1. **Signer Kit v1**, complete, packaged and documented, with all five relayer refusal cases run on testnet and `sign-auth-entry` generalized to any contract and function;
+2. the **cycle registry T0–T4** with guards G1, G2, G6 and G7, where a skipped step fails on the network, plus the **milestone certificate** demonstrated with a consumer contract;
+3. the **two real cycle openings on testnet**, one per municipality, covering both genesis variants the law produces;
+4. the **live verifier and fee measurement over T0–T4**, reproducible from a clean clone without the team’s intervention.
+
+**Definition of success:** demonstration role keys created and operated by the team on testnet, each holding 0 XLM, open two real legal cycles with their published documents; the full T0 to T4 sequence and its four guards run on the network, on those cycles as far as their published documents reach and on a test cycle for the rest; a transition that skips a step is rejected by the network; and the published reproduction procedure obtains, from a clean clone and without the team’s credentials, the fingerprint, commitment and fee of at least one transition per municipality. An external reviewer repeating it independently is the desired outcome, and it is recorded if it happens.
 
 ---
 
@@ -142,11 +141,11 @@ In the interactive walkthrough these are milestones 1 to 3 (Genesis, Call, Works
 
 **Build:**
 
-- `sign-auth-entry` generalized to any contract function. Today the scripts invoke `registrar(rol, huella)` and `signer-kit/README.md` states the limit: "No hay todavía un `sign-auth-entry` genérico"
-- Testnet runs of the two remaining relayer refusal cases: **non-whitelisted contract** and **rate limit**. The code and its tests already exist and pass; what is added is the real run, with its line in `evidence/relayer/rechazos.jsonl` and its row in `evidence/transacciones.md`
+- `sign-auth-entry` generalized to any contract function. Today the scripts invoke `registrar(rol, huella)` and `signer-kit/README.md` states the limit: “No hay todavía un `sign-auth-entry` genérico”
+- Testnet runs of the three remaining relayer refusal cases: non-whitelisted contract, role outside the policy and rate limit. The code and its tests already exist and pass; what is added is the real run, with its line in `evidence/relayer/rechazos.jsonl` and its row in `evidence/transacciones.md`
 - An invocation authorized by a role holding 0 XLM to a **contract other than the example contract**, submitted and paid by the relayer, with the conformance checker returning C1 to C6 conformant
 - Operator handover and conformance checker packaged as kit commands
-- Installation guide and "use it with your own contract" guide (`require_auth()` on the role)
+- Installation guide and “use it with your own contract” guide (`require_auth()` on the role)
 
 **Acceptance criteria:**
 
@@ -164,61 +163,59 @@ This is the reusable piece for any Stellar builder serving a public entity. What
 
 **Build:**
 
-- Soroban registry contract implementing T0 to T4 in order: **a transition that skips a legal step is rejected by the network**
+- Soroban registry contract implementing T0 to T4 in order: **a transition that skips a step of the procedure is rejected by the network**
 - Guards:
   - **G1** open cycle — no transition without a previously opened cycle
   - **G2** unique key — ubigeo + ordinance number + fiscal year; a second opening is rejected
   - **G6** dual timestamp — declared act date compared with the ledger timestamp; retroactive records flagged
   - **G7** acts before entry into force — alert raised, transition accepted (the registry documents facts and does not rule on legality)
 - Role authorization per transition through the Signer Kit, with the signer prescribed for each step in `docs/maquina-estados.md`
-- Storage decision documented **before** any guard is written: what is stored persistently and what only as a fingerprint. ADR-001 disables the contract's upgrade path, so this decision admits no correction after the first real opening
-- Every guard written first as a pure predicate with its test vectors, like the data contract's seven cases, and ported to Rust afterwards
+- Storage decision documented **before** any guard is written: what is stored persistently and what only as a fingerprint. ADR-001 disables the contract’s upgrade path, so this decision admits no correction after the first real opening
+- Every guard written first as a pure predicate with its test vectors, like the data contract’s seven cases, and ported to Rust afterwards
 - Both genesis variants the law produces, each with its real opening on testnet: **(A) single ordinance**, Tocache ordinance 001-2026-MPT; **(B) framework ordinance plus annual mayoral decree**, La Punta decree 002-2026-MDLP/AL
-- INC-01 closed: fingerprints recalculated on the direct download from the official portal, registered by two distinct roles
+- INC-01 closed: fingerprints recalculated on the direct download from the official portal, registered by two team members
 - **Milestone certificate**: a read-only query returning, for a cycle and a transition, whether the step is completed, its document fingerprint, its signer role and its ledger. Demonstrated with a minimal consumer contract that refuses to act unless the milestone exists. No funds move
 - State-rent policy: what is stored persistently and what only as a fingerprint, the TTL extension strategy and its cost
 
 **Acceptance criteria:**
 
-- Automated tests fail on the network for: skipped step, duplicate cycle, transition without a cycle, wrong signer role
-- Every guard has, besides its refusal test, a passing test for the valid case: a guard that refuses everything is not a guard
+- Automated tests show the network rejecting: skipped step, duplicate cycle, transition without a cycle, wrong signer role
+- Every guard has a test for the case it must reject or flag and a passing test for the valid case: a guard that refuses everything is not a guard
 - No real opening is recorded before the storage decision has been exercised on the network against a disposable test cycle
-- Both real openings confirm on testnet, one per genesis variant, signed by **two distinct role keys holding 0 XLM**; the duplicate opening is rejected
+- Both real openings confirm on testnet, one per genesis variant, signed by **two distinct demonstration role keys holding 0 XLM**, created and operated by the team; the duplicate opening is rejected
 - The consumer contract succeeds when the milestone exists and fails when it does not
-- `evidence/documentos.md` marks both documents' fingerprints as "verified against the source"
+- `evidence/documentos.md` marks both documents’ fingerprints as “verified against the source”
 - No anchored payload contains personal data; the privacy test case still fails as designed
 - Upgrade path disabled or gated by more than one key, as ADR-001 requires
 
 **Why this matters:**
-Detecting an invalid step afterwards is not the same as preventing it. The milestone certificate is the link the ecosystem lacks between an administrative act and a disbursement: **verifiable act → certified milestone → disbursement**. And the two genesis variants are not decoration: they are the proof that the registry models the law rather than one particular municipality.
+Detecting an invalid step afterwards is not the same as preventing it. The milestone certificate is the link the ecosystem lacks between an administrative act and a disbursement: **verifiable act → certified milestone → disbursement**. And the two genesis variants are not decoration: they are the proof that the registry models the procedure rather than one particular municipality.
 
 ---
 
-### Deliverable 3 — Live verifier, fee measurement and report to the authorities
+### Deliverable 3 — Live verifier and fee measurement
 
 **Build:**
 
-- **Report on costs and on the mechanism for the competent authorities**, addressed to SGTD and both municipalities: measured cost per transition, per cycle and per genesis variant; who signs and who pays at each step; what happens if the operator disappears; and what the entity would have to decide in order to operate it on its own. This is the document that turns technical evidence into an administrative decision that can actually be taken
-
+- **Cost summary generated by the automated measurement**: cost per transition, per cycle and per genesis variant; who signs and who pays at each step; and what happens if the operator disappears, with every figure taken from its transaction hash. It is published in the repository and sent to SGTD and both municipalities
 - **Live verifier over T0–T4**: the walkthrough at signerkit.govtechpe.work moves from recorded evidence to live reads for this stretch. A person downloads a document from the official portal and the page checks (1) its SHA-256 fingerprint and (2) the canonical commitment against the ledger. It remains a static page with no backend
 - Update of the piece-2 label in the walkthrough and of the labels of the delivered guards, each linked to its transaction
 - **Fee measurement**: actual fee of every T0–T4 transaction, total per cycle and per genesis variant, and state-rent cost over a multi-year horizon, published in the repository
 - End-to-end QA from a clean clone, with CI green across its four jobs
 - Updated demo video showing the registry rejecting a skipped step on testnet
 - Mainnet readiness note: audit path (OpenZeppelin Stellar Contracts modules and an application to the Soroban Security Audit Bank), rent budget, admin-key governance, operator handover to the SGTD lab
-- Interview guide and scheduled sessions with both planning and budget offices, so sprint 2 opens with the interviews ready to happen. The sessions themselves and the requirements document belong to sprint 2, not to this one
 
 **Acceptance criteria:**
 
-- An external reviewer reproduces the fingerprint, commitment and fee of at least one transition per municipality **without TechGob's intervention**, following only the README
-- Fee report published with figures taken from transaction hashes, not estimated
-- Report on costs and mechanism delivered to SGTD and both municipalities, with every figure referred to its transaction hash and no estimates
+- The README’s reproduction procedure obtains, from a clean clone and without the team’s credentials, the fingerprint, commitment and fee of at least one transition per municipality
+- Cost summary published, generated by the measurement with figures taken from transaction hashes, no estimates
 - No claim in the walkthrough, the kit README or this SOW contradicts another at sprint close
 - Readiness note lists the ADR-001 thresholds that would reverse the use of contracts
-- Interview guide closed and sprint-2 sessions scheduled, or the refusal or non-response recorded in writing
+
+**Desired outcomes, which do not gate closure:** an external reviewer repeating the verification independently, and SGTD or the municipalities responding to the cost summary.
 
 **Why this matters:**
-The registry is only as trustworthy as a citizen's ability to check it alone, and the sustainability argument needs a measured cost, not an estimate.
+The registry is only as trustworthy as a citizen’s ability to check it alone, and the sustainability argument needs a measured cost, not an estimate.
 
 ---
 
@@ -227,7 +224,7 @@ The registry is only as trustworthy as a citizen's ability to check it alone, an
 The following is specified and proposed as subsequent sprints (section 7), not promised in this one:
 
 - Transitions T5 to T8 and guards G8 and G10
-- Ingestion of La Punta's five published cycles (2023–2027)
+- Ingestion of La Punta’s five published cycles (2023–2027)
 - User research with the planning and budget offices, and field work
 - The complete citizen verifier, with cycle history in plain language
 - Project-level transitions T9 to T13 and substitution with rules R1 to R7
@@ -247,104 +244,94 @@ Excluded from the whole programme as it currently stands:
 
 ## 4.2 Deliverable-Aligned Budget Request
 
-**Requested Budget: USD 5,000** · Single rate of USD 20/hour for the whole team · 215 hours
+**Requested Budget: USD 5,000** · Single rate of USD 20/hour for the whole team · 250 hours
 
 ### By category
 
 | Category | Item | Hours | Amount | Share |
 |---|---|---|---|---|
-| **Core team** | Soroban development | 120 | USD 2,400 | 48% |
-| | Product, deliverable review and institutional management | 95 | USD 1,900 | 38% |
-| | **Subtotal** | **215** | **USD 4,300** | **86%** |
-| **Technology & Operations** | Infrastructure | — | USD 250 | 5% |
-| | Network fees and state rent | — | USD 150 | 3% |
-| | Contingency | — | USD 300 | 6% |
-| | **Subtotal** | — | **USD 700** | **14%** |
-| **Total** | | **215** | **USD 5,000** | **100%** |
+| **Core team** | Soroban development | 155 | USD 3,100 | 62% |
+| | Specification, test vectors and acceptance review | 95 | USD 1,900 | 38% |
+| **Total** | | **250** | **USD 5,000** | **100%** |
 
-The contribution-and-distribution agreement ties the 120 hours of Soroban development to the scope of the current work plan and provides that **if during execution the scope were to exceed them, the parties agree in writing before any additional hours are worked**, deciding in that same act whether they are paid, the scope is reduced, or the work is deferred to the next stage. This SOW is that current work plan.
+The agreement between the team members ties the Soroban development hours to the scope of the current work plan and provides that **if during execution the scope were to exceed them, the parties agree in writing before any additional hours are worked**, deciding in that same act whether they are paid, the scope is reduced, or the work is deferred to the next stage. This SOW is that current work plan.
 
-### The 120 hours of Soroban development
+### The 155 hours of Soroban development
 
-Distribution by task, derived from the deliverables in section 4. The total is what is committed; the split across tasks is the Product Owner's planning and may shift between tasks during execution without changing the total.
+Distribution by task, derived from the deliverables in section 4. The total is what is committed; the split across tasks is the Product Owner’s planning and may shift between tasks during execution without changing the total.
 
 | Task | Hours | Deliverable |
 |---|---|---|
 | `sign-auth-entry` generalized to any contract function | 12 | D1 |
-| Testnet run of the non-whitelisted-contract and rate-limit refusals, with their logs and evidence rows | 5 | D1 |
+| Testnet run of the non-whitelisted-contract, role and rate-limit refusals, with their logs and evidence rows | 7 | D1 |
 | Invocation to a contract other than the example contract, submitted and paid, with the conformance checker conformant C1 to C6 | 6 | D1 |
 | Operator handover and conformance checker packaged as kit commands | 4 | D1 |
-| Installation guide and "use it with your own contract" guide | 3 | D1 |
-| Soroban registry contract covering T0 to T4 in order, with role authorization on every transition | 18 | D2 |
-| Guards G1, G2, G6 and G7, each with its refusal test and its valid-case test | 16 | D2 |
-| Milestone certificate and consumer contract that refuses to act unless the milestone exists | 10 | D2 |
-| Both genesis variants and both real openings on testnet | 10 | D2 |
+| Installation guide and “use it with your own contract” guide | 3 | D1 |
+| Soroban registry contract covering T0 to T4 in order, with role authorization on every transition | 24 | D2 |
+| Guards G1, G2, G6 and G7, each with its refusal or alert test and its valid-case test | 26 | D2 |
+| Milestone certificate and consumer contract that refuses to act unless the milestone exists | 14 | D2 |
+| Both genesis variants and both real openings on testnet | 14 | D2 |
 | State-rent policy and TTL extension strategy | 6 | D2 |
-| Live verifier over T0–T4 and updated walkthrough labels | 14 | D3 |
-| Fee measurement per transition, per cycle and per variant | 5 | D3 |
-| End-to-end QA from a clean clone, with CI green | 5 | D3 |
+| Live verifier over T0–T4 and updated walkthrough labels | 17.5 | D3 |
+| Fee measurement per transition, per cycle and per variant, with the cost summary generated automatically | 7.5 | D3 |
+| End-to-end QA from a clean clone, with CI green, and re-run of the prior testnet evidence after the reset | 8 | D3 |
 | Updated demo video showing a skipped step rejected | 3 | D3 |
 | Mainnet readiness note | 3 | D3 |
-| **Total** | **120** | |
+| **Total** | **155** | |
 
-The heaviest stretch is the registry contract with its guards: 44 of the 120 hours, and the only block with no executed precedent. If those hours fall short, the week-3 checkpoint decides, and the adjustment is agreed in writing before any additional hours are worked.
+The heaviest stretch is the registry contract with its guards and the milestone certificate: 64 of the 155 hours, and the only block with no executed precedent. If those hours fall short, the week-3 checkpoint decides, and the adjustment is agreed in writing before any additional hours are worked.
 
-### The 95 hours of product, deliverable review and institutional management
+### The 95 hours of specification, test vectors and acceptance review
 
-These are not coordination hours. They are the work that turns code into a registry that models the law, and they are itemized because a reviewer is entitled to know what is being bought:
+These are not coordination hours. They are the work that turns code into a registry that models the procedure, and they are itemized because a reviewer is entitled to know what is being bought:
 
 | Task | Hours | Basis |
 |---|---|---|
-| Deliverable review and pull-request approval | 40 | 2 hours daily over 20 working days |
-| Obtaining and verifying the municipal documents of both municipalities, including closing INC-01 against the direct portal download | 20 | Two entities, two genesis variants, dual registration by distinct roles |
-| Report on costs and on the mechanism for the competent authorities: SGTD and both municipalities | 15 | Drafting, checking every figure against transaction hashes, and presentation |
-| Acceptance of deliverables, pull-request approval of changes to the state machine, and closing report to the Chapter Lead | 12 | Three deliverables with evaluable criteria, plus sprint close |
-| Interview guide and scheduling of the sprint-2 sessions with both planning and budget offices | 8 | Preparation, without running the sessions |
+| Acceptance review of each pull request against its criterion | 40 | 2 hours daily over the sprint’s 20 working days |
+| Source-document verification on both municipalities’ official portals: fingerprints recomputed on the direct download and INC-01 closed | 20 | Two entities, two genesis variants, dual registration by two team members |
+| Checking the generated cost summary against its transaction hashes | 5 | Every figure, per transition, cycle and variant |
+| Acceptance of the three deliverables, changes to the state-machine specification, and sprint close-out with the Chapter Lead | 12 | Three deliverables with evaluable criteria, plus sprint close |
+| Deriving each guard’s test vectors from the state-machine specification: the refusal or alert case and the valid case, each traced to its source clause | 18 | Four guards, two genesis variants |
 | **Total** | **95** | |
 
-**Why review carries 40 hours.** That is 40 hours of review against 120 of development, a one-to-three ratio, higher than is usual in software development. The reason is ADR-001: in this iteration the contract's upgrade path is disabled or gated by more than one key, so a rule carried over incorrectly from the law cannot be fixed with a later patch. Every transition and every guard derives from an article of the law, and it is the Product Owner, not the developer, who verifies that correspondence. The review does not judge code quality: it checks that an automated test exists for every acceptance criterion, that the test's values match the specification's, and that no files enter the repository that no criterion asked for.
-
-The report on costs and mechanism is a deliverable, not an annex. The project's argument is that a public entity can use Stellar without holding XLM; that only becomes an administrative decision once the authority receives the measured cost per transition and per cycle, together with the explanation of who pays, who signs, and what happens if the operator disappears. Without that report the sprint produces technical evidence nobody in the State can act on.
+**Why review carries 40 hours.** That is 40 hours of review against 155 of development, a ratio close to one to four, higher than is usual in software development. The reason is ADR-001: in this iteration the contract’s upgrade path is disabled or gated by more than one key, so a rule carried over incorrectly from the specification cannot be fixed with a later patch. Every transition and every guard traces to a clause of the published procedure, and it is the Product Owner, not the developer, who verifies that correspondence. The review does not judge code quality: it checks that an automated test exists for every acceptance criterion, that the test’s values match the specification’s, and that no files enter the repository that no criterion asked for.
 
 ### By deliverable
 
-| Deliverable | Development (h) | Product, review & institutional (h) | Team cost | Direct costs | Total |
+| Deliverable | Development (h) | Specification & review (h) | Team cost | Direct costs | Total |
 |---|---|---|---|---|---|
-| D1 — Signer Kit v1, complete | 30 | 15 | USD 900 | — | USD 900 |
-| D2 — Registry T0–T4 with guards and both real openings | 60 | 42 | USD 2,040 | — | USD 2,040 |
-| D3 — Verifier, fees and report to the authorities | 30 | 38 | USD 1,360 | — | USD 1,360 |
-| Cross-cutting | — | — | — | USD 700 | USD 700 |
-| **Total** | **120** | **95** | **USD 4,300** | **USD 700** | **USD 5,000** |
+| D1 — Signer Kit v1, complete | 32 | 15 | USD 940 | — | USD 940 |
+| D2 — Registry T0–T4 with guards and both real openings | 84 | 60 | USD 2,880 | — | USD 2,880 |
+| D3 — Live verifier and fee measurement | 39 | 20 | USD 1,180 | — | USD 1,180 |
+| **Total** | **155** | **95** | **USD 5,000** | **—** | **USD 5,000** |
 
-**On the network-fees and state-rent line (USD 150).** On testnet XLM comes from friendbot and fees carry no monetary cost: the measured fee of a role-authorized invocation is 13,666 stroops. The line covers what can actually cost money inside the sprint: the TTL extensions the state-rent policy requires when tested over a long horizon, refunding the operator account if a run has to be repeated after a testnet reset, and a possible mainnet smoke test if the readiness note recommends one and the Product Owner approves it. **If it is not used it is not spent, and it is reported as unexecuted at close**, with the detail of fees paid taken from `evidence/relayer/comisiones.jsonl`. No fee is ever paid with a public entity's funds: that is the point of the project.
+**Network fees and state rent.** On testnet XLM comes from friendbot and fees carry no monetary cost: the measured fee of a role-authorized invocation is 13,666 stroops. That is why the budget has no fee line, and the detail of the fees paid is kept in `evidence/relayer/comisiones.jsonl`. No fee is ever paid with a public entity’s funds: that is the point of the project.
 
-**How this scope was set.** On the recommendation of the person who decides within the ambassador chapter which projects are submitted to the Instaward, the project was evaluated with Stellar Raven, the server that gives AI agents Stellar's documentation and ecosystem context. That review remains in the repository history with its sources (`docs/revision-postulacion.md`, commit `6bb92c6`), the verbatim quotes from the programme's rules are in `docs/instawards-reglas.md`, and it concluded that the earlier plan was oversized for 30 days. This version's scope answers that review: three deliverables instead of four, none whose closure depends on a third party's signature, and every withdrawn item reappears in section 7 with the sprint that recovers it.
+**How this scope was set.** As a pre-submission review, the project was evaluated with Stellar Raven, the server that gives AI agents Stellar’s documentation and ecosystem context. That review remains in the repository history with its sources (`docs/revision-postulacion.md`, commit `6bb92c6`), the verbatim quotes from the programme’s rules are in `docs/instawards-reglas.md`. This version’s scope answers that review: three deliverables sized for 30 days, none whose closure depends on a third party.
 
-**The agreement between the parties.** The relationship between TechGob and the developer is set out in a contribution-and-distribution agreement signed before work begins. It declares what each party contributes before any funding exists, how the amount is distributed if the Instaward is granted, the mechanics and deadline of that distribution, the authorship each party declares, the confidentiality of the working material with SGTD, and what happens if either party withdraws. It is not part of what the application requires, so it is kept outside the repository; it is available to the Chapter Lead or to SDF on request.
-
-**Prior self-funded work, not charged to this Instaward.** About 45 hours designing the state machine and the data contract; the 15 hours of preparation sprint S00; and the construction of the policy-restricted relayer, its nine automated tests, the documented interface, the testnet run and the evidence rows of PR #11. **The hours of that last item are declared `SIN DATO`**: the only thing observable in the repository is the commit window of PR #11, 2 hours 18 minutes on 7 October 2026 for 17 files and 1,543 lines, of which close to 900 are documentation and evidence. That window is elapsed time between commits, not hours worked, so the figure comes from whoever did the work and not from this document.
+**Prior self-funded work, not charged to this Instaward.** About 45 hours designing the state machine and the data contract; the 15 hours of preparation sprint S00; and the construction of the policy-restricted relayer, its nine automated tests, the documented interface, the testnet run and the evidence rows of PR #11.
 
 ---
 
 ## 5. 30-Day Execution Plan
 
-Monday–Friday working calendar, Peru. The plan is kept as schema-validated data in `planning/` and checked in CI, like sprint S00.
+Monday–Friday working calendar, Peru, from 14 December 2026 to 12 January 2027. That is 20 working days, net of the 25 December and 1 January public holidays. The plan is kept as schema-validated data in `planning/` and checked in CI, like sprint S00.
 
-### Week 1 — The two architecture decisions
+### Week 1 (14–18 December) — The two architecture decisions
 
 The two tasks everything else depends on, and the only ones that cannot be corrected late.
 
 - `sign-auth-entry` generalized to any contract function, which is how the registry authorizes by role
-- The registry's storage decision, documented
-- A vertical skeleton of T0 with G1, G2 and the milestone-certificate query, deployed on testnet **against a disposable test cycle**, never against a real municipal document
+- The registry’s storage decision, documented
+- A vertical skeleton of T0 with G1, G2 and the milestone-certificate query, deployed on testnet **against a disposable test cycle**, never against a real municipal document. Deployment happens after the 16 December testnet reset, so nothing the sprint delivers predates that reset
 - The guards written as pure predicates with their test vectors
 
 **Expected Output**
-The storage model settled and exercised on the network. Because ADR-001 disables the contract's upgrade path, this is the last point at which the design admits change.
+The storage model settled and exercised on the network. Because ADR-001 disables the contract’s upgrade path, this is the last point at which the design admits change.
 
 **Checkpoint (end of week 1):** if the storage decision or the T0 skeleton are not settled and tested on the network, the contract design is reconsidered with a month ahead rather than a week. No real opening is recorded before this point is cleared.
 
-### Week 2 — The cycle and its guards
+### Week 2 (21–24 December, holiday on the 25th) — The cycle and its guards
 
 - T1 to T4 in order, with the signer the state machine prescribes for each step
 - **G7 before G6.** G7 is the only guard that accepts the transition and raises an alert, so it requires an observation channel that is not a refusal; if the contract has none, that is a design change and it surfaces here
@@ -352,32 +339,31 @@ The storage model settled and exercised on the network. Because ADR-001 disables
 - Consumer contract that refuses to act unless the milestone exists
 
 **Expected Output**
-A skipped step, a duplicate cycle, a transition without a cycle and a wrong role, all rejected by the network, each guard with its refusal test and its valid-case test.
+A skipped step, a duplicate cycle, a transition without a cycle and a wrong role, all rejected by the network, each guard with its refusal or alert test and its valid-case test.
 
-### Week 3 — The two real openings and the kit close-out
+### Week 3 (28–31 December, holiday on 1 January) — The two real openings and the kit close-out
 
 - Genesis variants A and B on the now-stable contract
-- Tocache's cycle and La Punta's cycle opened on testnet, with two distinct role keys at 0 XLM
+- Tocache’s cycle and La Punta’s cycle opened on testnet, with two distinct demonstration role keys at 0 XLM, operated by the team
 - INC-01 closed on direct portal downloads
 - State-rent policy
-- Kit close-out, which does not depend on the registry: testnet runs of the non-whitelisted-contract and rate-limit refusals, the invocation to a contract other than the example one, packaging and guides
+- Kit close-out, which does not depend on the registry: testnet runs of the non-whitelisted-contract, role and rate-limit refusals, the invocation to a contract other than the example one, packaging and guides
 
 **Expected Output**
-Two real legal cycles opened and advanced to T4, each with its genesis variant; all five relayer refusal cases run on testnet; the kit installable from a clean clone.
+Two real legal cycles opened, each with its genesis variant, and advanced as far as their published documents reach; all five relayer refusal cases run on testnet; the kit installable from a clean clone.
 
-**Checkpoint (end of week 3):** if a guard turns out not to be implementable as specified, the change is proposed by pull request with its justification and approved by the Product Owner. Rules derived from the law are not dropped for implementation convenience. If one municipality's opening is blocked by a missing document, it is reported as pending and never filled with assumptions: D1 and D3 are not cut.
+**Checkpoint (end of week 3):** if a guard turns out not to be implementable as specified, the change is proposed by pull request with its justification and approved by the Product Owner. Rules taken from the specification are not dropped for implementation convenience. Both opening documents are already published, so no opening waits on a third party. A later step with no published document runs on the test cycle and is reported as such, never filled with assumptions: D1 and D3 are not cut.
 
-### Week 4 — Verify, measure and report
+### Week 4 (4–12 January 2027) — Verify, measure and report
 
 - Live verifier over T0–T4 and updated walkthrough labels
-- Fee measurement per transition, per cycle and per variant
-- Report on costs and mechanism for SGTD and both municipalities
+- Fee measurement per transition, per cycle and per variant, with the cost summary generated automatically
+- Cost summary sent to SGTD and both municipalities
 - End-to-end QA, documentation and updated video
 - Mainnet readiness note
-- Interview guide and scheduling of the sprint-2 sessions
 
 **Expected Output**
-A reviewer verifies the full T0–T4 chain in both municipalities from the repository and the walkthrough alone; fee report published; report on costs and mechanism delivered to the authorities.
+A reviewer can verify the full T0–T4 chain in both municipalities from the repository and the walkthrough alone, and the cost summary is published.
 
 ---
 
@@ -386,7 +372,7 @@ A reviewer verifies the full T0–T4 chain in both municipalities from the repos
 ### Deliverable 1
 
 - Tagged release of Signer Kit v1 in the repository
-- Rows R-4 and R-5 of `evidence/transacciones.md`: non-whitelisted-contract and rate-limit refusals run on testnet, with their lines in `evidence/relayer/rechazos.jsonl`
+- Rows R-4 to R-6 of `evidence/transacciones.md`: non-whitelisted-contract, role and rate-limit refusals run on testnet, with their lines in `evidence/relayer/rechazos.jsonl`
 - Testnet hash of the invocation to a contract other than the example contract, and of the third-party submission
 - Conformance checker output (C1 to C6)
 
@@ -403,12 +389,10 @@ A reviewer verifies the full T0–T4 chain in both municipalities from the repos
 ### Deliverable 3
 
 - Live verifier at signerkit.govtechpe.work for T0–T4
-- Documented walkthrough of an independent verification per municipality
-- Fee report per transition, cycle and variant
-- Report on costs and mechanism, with delivery acknowledgement from SGTD and both municipalities
+- Output of the reproduction procedure run by the team from a clean clone, one per municipal cycle
+- Cost summary per transition, cycle and variant, generated by the measurement
 - Updated demo video
 - Mainnet readiness note
-- Interview guide and confirmation of the sessions scheduled for sprint 2
 - Repository with CI green across its four jobs
 
 ### Evidence Verification Checklist
@@ -417,7 +401,7 @@ A reviewer verifies the full T0–T4 chain in both municipalities from the repos
 |---|---|---|---|
 | D1 — Signer Kit v1, complete | ☐ | ☐ | ☐ |
 | D2 — Registry T0–T4 and both real openings | ☐ | ☐ | ☐ |
-| D3 — Verifier, fees and report to the authorities | ☐ | ☐ | ☐ |
+| D3 — Live verifier and fee measurement | ☐ | ☐ | ☐ |
 
 ### Definition of Done (every deliverable)
 
@@ -432,17 +416,15 @@ A reviewer verifies the full T0–T4 chain in both municipalities from the repos
 
 ## 7. Alignment with the Following Sprints
 
-The programme's rules contemplate up to two follow-on disbursements, with a cumulative cap of USD 15,000 paid in XLM, each with its own sprint, the previous one completed and confirmed by the Chapter Lead. They are not automatic. The sequence TechGob proposes, with scope already specified in the repository:
+The programme’s rules contemplate up to two follow-on disbursements, with a cumulative cap of USD 15,000 paid in XLM, each with its own sprint, the previous one completed and confirmed by the Chapter Lead. They are not automatic. The sequence the team proposes, with scope already specified in the repository:
 
 | Sprint | Scope | What it enables |
 |---|---|---|
-| **1 — this Instaward** | Signer Kit v1 complete; registry T0–T4 with G1, G2, G6 and G7; both real openings; milestone certificate; verifier, fees and report to the authorities over T0–T4 | The reusable kit, the proof that the network can reject an invalid administrative step, and the measured cost in the hands of whoever decides |
-| **2** | T5 to T8 with guards G8 and G10; ingestion of La Punta's five published cycles; field user research with both municipalities' planning and budget offices, with the interviews already scheduled in sprint 1 | The full cycle-level process, validated against a real historical series and against the requirements of those who operate it |
-| **3** | Complete citizen verifier; project-level transitions T9 to T13 with substitution R1 to R7; Programa del Vaso de Leche profile | The registry reaches the executed project and extends to the first benefit programme, with deliveries attested by community committees, no money moving on-chain and no access to beneficiary rolls |
+| **1 — this Instaward** | Registry T0–T4 with G1, G2, G6 and G7; milestone certificate; both real openings; Signer Kit v1 complete; verifier and fee measurement over T0–T4 | The reusable kit, the proof that the network can reject an invalid administrative step, and the measured cost in the hands of whoever decides |
+| **2** | T5 to T8 with guards G8 and G10, and ingestion of La Punta’s five published cycles | The full cycle, validated against a real historical series |
+| **3** | Complete citizen verifier; project-level transitions T9 to T13 with substitution R1 to R7; Programa del Vaso de Leche profile | The registry reaches the executed project and the first benefit programme, with no funds moving on-chain |
 
-**Why the Vaso de Leche committees.** The programme's committees are the best possible witness: they do not need to interpret a case file to know whether a delivery arrived, and they are the only ones with a direct incentive to report when it does not.
-
-Across all three sprints TechGob pays the fees. After that the operator role moves to the SGTD Digital Innovation Lab, and the handover already proven on testnet makes that a configuration change. The path to mainnet goes through an external audit and an SCF Build Award application.
+Across all three sprints the team pays the fees. After that the operator role moves to the SGTD Digital Innovation Lab, and the handover already proven on testnet makes that a configuration change. The path to mainnet goes through an external audit and an SCF Build Award application.
 
 ---
 
@@ -455,12 +437,11 @@ Across all three sprints TechGob pays the fees. After that the operator role mov
 | Invocation to a contract other than the example contract | No | Yes, paid by the relayer and conformant C1 to C6 |
 | Guards executed on testnet | 0 | 4 (G1, G2, G6, G7) |
 | Genesis variants with a real opening on testnet | 0 | 2 (single ordinance; framework ordinance plus annual decree) |
-| Distinct institutional role keys signing with 0 XLM | 1 | 2, one per municipality |
+| Distinct demonstration role keys signing with 0 XLM, operated by the team | 1 | 2 for the real openings, plus one per signer role exercised in T1 to T4 |
 | Cycle transitions registered | T0 in ingestion only | T0 to T4 where the source document exists |
 | Invalid transitions rejected by the network | 0 | 100% of test cases |
 | Fee per transition, per cycle and per variant | One isolated measurement | Measured and published |
-| Independent third-party verifications | 0 | ≥ 1 per municipality |
-| Entities receiving the report on costs and mechanism | 0 | 3 (SGTD and both municipalities) |
+| Reproductions from a clean clone, without the team’s credentials | 0 | ≥ 1 per municipal cycle, run by the team |
 | Personal data in anchored payloads | 0 | 0 |
 
 ---
@@ -469,15 +450,14 @@ Across all three sprints TechGob pays the fees. After that the operator role mov
 
 | Risk or dependency | Likelihood | Impact | Mitigation |
 |---|---|---|---|
-| **Chapter and Chapter Lead unconfirmed.** The rules require identifying the Chapter Lead accompanying the application, and active chapter participation | High | Blocking | The two pending fields in section 2, chapter and Chapter Lead, are completed before submission. The 9 November start date is subject to that confirmation |
-| **KYC before disbursement.** The rules require completing SDF's KYC before any disbursement, and may require repeating it, or the organization's KYB, during the award | Medium | High | The KYC link and the list of documents are requested from the Chapter Lead **before the application is submitted**, and the entity's documentation is assembled in advance. SDF does not publish that list, so it is confirmed rather than assumed. The work plan does not depend on disbursement to begin |
-| Municipal documents delayed: publication record of the Tocache ordinance, public versions without an identity-document column | Medium | Medium | Requests issued at sprint start. Missing transitions are reported as pending and never filled with assumptions |
-| Testnet reset breaking explorer links. Official documentation indicates 2 to 4 resets per year, at 17:00 UTC, announced at least two weeks ahead; the next scheduled one is 16 December 2026 | Low within the sprint | Low | The sprint closes before that date. Every run is scripted and dated, and the summaries with hashes, ledgers and fees are versioned in the repository, so a broken link does not erase the evidence |
-| State-rent cost underestimated | Medium | High | The rent policy is part of D2 and its cost is measured in D3, with the fee line as backstop |
-| A guard cannot be implemented as specified | Low | Medium | Change proposed by pull request and approved by the Product Owner; rules derived from the law are not dropped for convenience |
+| **KYC before disbursement.** The rules require completing SDF’s KYC before any disbursement, and may require repeating it, or the organization’s KYB, during the award | Medium | High | The KYC link and the list of documents are requested from the Chapter Lead **before the application is submitted**, and the applicant’s documentation is assembled in advance. SDF lists the KYC information it collects at stellar.org/bd-kyc. The work plan does not depend on disbursement to begin |
+| A document for a step after the opening is not published on the official portal, for example the publication record of the Tocache ordinance | Medium | Low | It blocks no deliverable. The two documents the sprint anchors are already published. A step with no published document is reported as pending and never filled with assumptions: that is how the acceptance criterion is written |
+| Testnet reset. Official documentation indicates 2 to 4 resets per year, at 17:00 UTC, announced at least two weeks ahead. The next scheduled one is 16 December 2026, the sprint’s third day, and it erases the transactions of the prior work. The date of the following reset is not published | High for the prior evidence. Low for the sprint’s own | Low | The sprint deploys after the reset, within week 1, so all of its evidence is born on the already-reset network. The prior runs are scripted and their summaries with hashes, ledgers and fees are versioned in the repository: they are re-run right after the reset so the starting point is verifiable on the explorer again. A later reset is announced two weeks ahead, and any run can be repeated |
+| State-rent cost underestimated | Medium | High | The rent policy is part of D2 and its cost is measured in D3. On testnet it carries no monetary cost, and the mainnet projection goes in the readiness note |
+| A guard cannot be implemented as specified | Low | Medium | Change proposed by pull request and approved by the Product Owner; rules taken from the specification are not dropped for convenience |
 | Single operator concentrates power | Low | High | Entries are published and any third party can submit them; handover already proven; target operator is the SGTD lab |
 | Personal data reaches the chain | Low | High | Admission rule per field, private by default, structural rejection, two-layer validator and a dedicated failing test |
-| Early work declared proven to a different standard than the rest | Medium | Medium | No claim in this SOW declares as "run on testnet" what is only proven against a network double. Every run has its hash in `evidence/transacciones.md`, its automated test and CI green |
+| Early work declared proven to a different standard than the rest | Medium | Medium | No claim in this SOW declares as “run on testnet” what is only proven against a network double. Every run has its hash in `evidence/transacciones.md`, its automated test and CI green |
 
 ---
 
@@ -485,9 +465,13 @@ Across all three sprints TechGob pays the fees. After that the operator role mov
 
 - Only documents that are public by legal mandate are anchored. Never personal data, and never the hash of a personal identifier.
 - Keys belong to roles and cycles, not to people.
+- **Who controls the keys.** In this project keys are at the center of the design and follow a scheme of their own: they belong to an office and a cycle, rotate with the term, and none of them holds funds. Compromising one gives no access to funds, and the guards bound what it can sign.
+- **Role key, which signs the transitions.** It is controlled by whoever holds the office during the cycle. In this sprint these are demonstration keys created and operated by the team, holding 0 XLM. If one is compromised, it can only sign the transitions the state machine assigns to that role, in the order the guards require, and nothing it signs moves funds. The mitigation is rotation: the passkey contract account changes the office’s key without changing the role address, as already proven on testnet (P-1 to P-4). A record signed with a compromised key stays on the ledger with its signer and date visible; how a role is replaced and such a record superseded is defined in the mainnet readiness note. Role multisig (G9) is left for a later sprint.
+- **Operator key, which pays the fees.** It is controlled by the team during the three sprints and then by the SGTD lab. It cannot authorize anything on behalf of a role, because authorization entries are signed separately. If it is compromised, what is exposed is its fee balance, which is kept to a minimum. The mitigations are the operator handover, already proven on testnet (T-1 and T-2) as a configuration change, and portable authorization: any third party can submit a published entry, so the registry keeps working even if the operator disappears or refuses to submit.
+- **Contract administration.** ADR-001 disables the registry contract’s upgrade path or gates it behind more than one key. After deployment nobody can change the registry’s rules alone, and if the upgrade path is disabled there is no admin key to compromise.
 - The schema enforces it: every field declares its admission rule; undeclared fields default to off-chain; unknown fields and field names suggesting personal data fail validation. The test case that tries to anchor personal data must fail, and does fail in CI.
 - No secrets in the repository; scripts read keys from the Stellar CLI keystore.
-- Framework: Peru Law N.° 29733 and Supreme Decree N.° 016-2024-JUS. The registry does not replace each entity's own data-protection assessment.
+- Framework: Peru Law N.° 29733 and Supreme Decree N.° 016-2024-JUS. The registry does not replace each entity’s own data-protection assessment.
 
 ---
 
@@ -497,30 +481,9 @@ Across all three sprints TechGob pays the fees. After that the operator role mov
 |---|---|---|---|
 | Sign without holding XLM | README, HU-01 evidence | Title and opening | Pieces 1, 3, 4 marked proven |
 | All four pieces built with passing tests | `signer-kit/relayer.py`, `signer-kit/test_relayer.py`, CI | — | Piece 2 marked as built |
-| Two relayer refusal cases still to be run on testnet | `evidence/transacciones.md`, R-1 to R-3; `signer-kit/README.md` | — | Piece 2, scope note |
-| Scope T0–T4 with four guards | README, "Scope of this Instaward request" | "05 · next · the cycle registry, in development" | Milestones 1 to 3 |
-| Skipped legal step rejected by the network | `docs/maquina-estados.md`, ADR-001 | "skips a legal step → rejected by the network" | Guard descriptions |
-| Milestone certificate | `docs/statement-of-work.md` | "milestone certificate — a precondition a disbursement can require" | — |
+| Three relayer refusal cases still to be run on testnet | `evidence/transacciones.md`, R-1 to R-3; `signer-kit/README.md` | — | Piece 2, scope note |
+| Scope T0–T4 with four guards | README, “Scope of this Instaward request” | “05 · next · the cycle registry, in development” | Milestones 1 to 3 |
+| Skipped step rejected by the network | `docs/maquina-estados.md`, ADR-001 | “skips a legal step → rejected by the network” | Guard descriptions |
+| Milestone certificate | `docs/statement-of-work.en.md` | “milestone certificate — a precondition a disbursement can require” | — |
 | Two genesis variants | `docs/maquina-estados.md`, genesis section | — | Milestone 1 |
-| Designed on real Peruvian municipal documents | `evidence/documentos.md`, data contract | "Está diseñado sobre documentos municipales reales del Perú" | 16 inconsistencies of the Tocache ordinance |
-
----
-
-## Resumen ejecutivo en español
-
-**Institutional Signer Kit: firmar sin poseer.** Componente abierto que permite a una entidad pública firmar en Stellar sin tener XLM, sin partida presupuestal y sin custodiar activos. Soroban firma la autorización por separado del sobre de la transacción, así que quien autoriza y quien paga pueden ser cuentas distintas.
-
-**Punto de partida.** Las cuatro piezas del kit están construidas y con pruebas automatizadas que pasan en integración continua. Trece transacciones quedan registradas en testnet. Del relayer con política restringida se corrieron en testnet tres casos —una invocación pagada y dos rechazos—; los rechazos por contrato no permitido y por límite de frecuencia están probados contra un doble de la red y les falta la corrida real. La máquina de estados (T0–T13, ocho hitos) está especificada; las guardas no tienen contrato desplegado y la ingesta solo está validada en T0, con 16 inconsistencias en la ordenanza real de Tocache.
-
-**Lo que financia esta instaward (USD 5 000, 30 días, testnet):**
-
-| Semana | Entregable | Criterio clave |
-|---|---|---|
-| 1 | Signer Kit v1 completo | Los cinco rechazos del relayer corridos en testnet; una invocación a un contrato distinto del de ejemplo, pagada por el relayer |
-| 2 | Registro T0–T4 con G1, G2, G6 y G7 | Paso omitido, ciclo duplicado, transición sin ciclo y rol equivocado, rechazados por la red |
-| 3 | Las dos aperturas reales y el certificado de hito | Dos ciclos legales abiertos en testnet, uno por variante de génesis, con dos claves de rol en 0 XLM |
-| 4 | Verificador en vivo, medición de comisiones e informe a las autoridades | Un tercero verifica huella, compromiso y comisión sin intervención de TechGob; la SGTD y ambas municipalidades reciben el costo medido y el mecanismo |
-
-**Presupuesto:** 215 horas a USD 20 (USD 4 300, 86 %) más infraestructura, comisiones de red y renta de estado, y contingencia (USD 700, 14 %). Las 120 horas de desarrollo son las acordadas entre las partes y no cambian; las 95 horas de producto, revisión de entregables y gestión institucional incluyen 40 de revisión de entregables y visado de pull requests, y 15 del informe de costos y del mecanismo para las autoridades. El reparto del acuerdo del 4 de octubre se mantiene: USD 2 400 y USD 2 600.
-
-**Fuera de alcance de este sprint, y propuesto como sprints 2 y 3 dentro del tope acumulado de USD 15 000:** T5 a T13, ingesta de los cinco ciclos de La Punta, investigación de usuario, verificador ciudadano completo, tokenización, multifirma y el perfil del Vaso de Leche. Los comités del programa son el mejor testigo posible: no necesitan interpretar un expediente para saber si la entrega llegó, y son los únicos con incentivo directo para reportar cuando no llega.
+| Designed on real Peruvian municipal documents | `evidence/documentos.md`, data contract | “Está diseñado sobre documentos municipales reales del Perú” | 16 inconsistencies of the Tocache ordinance |
